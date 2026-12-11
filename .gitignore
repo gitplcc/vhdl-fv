@@ -1,0 +1,9 @@
+work/
+log/
+formal/*_prove/
+formal/*_cover/
+*.cf
+*.fst
+*.ghw
+*.o
+*.vcd

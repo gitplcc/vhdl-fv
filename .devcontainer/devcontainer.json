@@ -1,0 +1,50 @@
+{
+  "name": "VHDL-2008 Verification (oss-cad-suite + PSL + OSVVM + UVVM + Formal)",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "..",
+    "args": {
+      "OSS_CAD_TAG": "latest"
+    }
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+  },
+  "forwardPorts": [6080],
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+  "workspaceFolder": "/workspace",
+  "remoteUser": "vscode",
+  "containerEnv": {
+    "VHDL_LIBS_DIR": "/opt/vhdl_libs",
+    "OSVVM_LIB_DIR": "/opt/vhdl_libs/osvvm",
+    "UVVM_LIB_DIR": "/opt/vhdl_libs/uvvm",
+    "DISPLAY": "${localEnv:DISPLAY}",
+    "WAYLAND_DISPLAY": "${localEnv:WAYLAND_DISPLAY}",
+    "XDG_RUNTIME_DIR": "${localEnv:XDG_RUNTIME_DIR}",
+    "PULSE_SERVER": "${localEnv:PULSE_SERVER}"
+  },
+  "runArgs": [
+    "--ipc=host"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "teros-technology.teroshdl",
+        "kraigher.rust-hdl",
+        "surfer-project.surfer",
+        "ms-vscode.makefile-tools"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "editor.fontFamily": "'Lucida Console', 'Cascadia Code', Consolas, monospace",
+        "files.associations": {
+          "*.psl": "vhdl",
+          "*.sby": "ini"
+        },
+        "teroshdl.linter.vhdl.linter": "ghdl",
+        "teroshdl.linter.vhdl.ghdl.arguments": "--std=08 -fpsl -P/opt/vhdl_libs/osvvm -P/opt/vhdl_libs/uvvm/uvvm_util"
+      }
+    }
+  },
+  "postCreateCommand": "make check-env"
+}

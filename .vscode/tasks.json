@@ -1,0 +1,54 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "VHDL: Simular (GHDL + PSL + OSVVM + UVVM)",
+      "type": "shell",
+      "command": "make sim",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "VHDL: Verificación Formal - Prove (SymbiYosys + Z3)",
+      "type": "shell",
+      "command": "make formal-prove",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "VHDL: Verificación Formal - Cover (SymbiYosys + Z3)",
+      "type": "shell",
+      "command": "make formal-cover",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "VHDL: Verificación Formal Completa (Prove + Cover)",
+      "type": "shell",
+      "command": "make formal",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "VHDL: Abrir Ondas en GTKWave (WSLg)",
+      "type": "shell",
+      "command": "make wave",
+      "problemMatcher": []
+    },
+    {
+      "label": "VHDL: Comprobar Entorno (oss-cad-suite + libs)",
+      "type": "shell",
+      "command": "make check-env",
+      "problemMatcher": []
+    },
+    {
+      "label": "VHDL: Limpiar artefactos",
+      "type": "shell",
+      "command": "make clean",
+      "problemMatcher": []
+    }
+  ]
+}

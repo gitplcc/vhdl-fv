@@ -1,0 +1,61 @@
+# ==============================================================================
+# Makefile: Simulación (GHDL + PSL + OSVVM + UVVM) y Formal (SymbiYosys + Z3)
+# ==============================================================================
+OSVVM_LIB_DIR ?= /opt/vhdl_libs/osvvm
+UVVM_LIB_DIR  ?= /opt/vhdl_libs/uvvm
+
+GHDL = ghdl
+SBY  = sby
+
+GHDL_FLAGS = --std=08 -fpsl -frelaxed \
+             -P$(OSVVM_LIB_DIR) \
+             -P$(UVVM_LIB_DIR)/uvvm_util \
+             -P$(UVVM_LIB_DIR)/uvvm_vvc_framework \
+             -P$(UVVM_LIB_DIR)/bitvis_vip_scoreboard \
+             -P$(UVVM_LIB_DIR)/bitvis_vip_clock_generator \
+             -P$(UVVM_LIB_DIR)/bitvis_vip_axilite \
+             -P$(UVVM_LIB_DIR)/bitvis_vip_spi
+
+RTL_FILES = rtl/contador_load_rst.vhd
+PSL_FILES = psl/contador_psl.psl
+TB_FILES  = tb/contador_th.vhd tb/contador_tb.vhd
+
+.PHONY: all check-env sim formal formal-prove formal-cover wave clean
+
+all: sim formal
+
+check-env:
+	@echo "=== Herramientas oss-cad-suite ==="
+	@ghdl --version | head -n 2
+	@yosys -V
+	@sby --version || true
+	@z3 --version
+	@echo "=== Librerías VHDL precompiladas ==="
+	@ls -la $(OSVVM_LIB_DIR)
+	@ls -la $(UVVM_LIB_DIR)
+
+sim:
+	mkdir -p work log
+	$(GHDL) -a $(GHDL_FLAGS) --workdir=work $(RTL_FILES) $(PSL_FILES) $(TB_FILES)
+	$(GHDL) -e $(GHDL_FLAGS) --workdir=work contador_tb
+	$(GHDL) -r $(GHDL_FLAGS) --workdir=work contador_tb \
+		--wave=work/contador_tb.ghw \
+		--psl-report=log/psl_report.json
+	@echo "Ondas guardadas en work/contador_tb.ghw"
+	@echo "Reporte PSL guardado en log/psl_report.json"
+    # ghdl -m --std=08 -frelaxed -P/opt/vhdl_libs/uvvm/uvvm_util -P/opt/vhdl_libs/osvvm --warn-no-hide  --warn-no-shared contador_tb
+
+formal:
+	cd formal && $(SBY) -f contador.sby
+
+formal-prove:
+	cd formal && $(SBY) -f contador.sby prove
+
+formal-cover:
+	cd formal && $(SBY) -f contador.sby cover
+
+wave:
+	gtkwave work/contador_tb.ghw &
+
+clean:
+	rm -rf work log formal/contador_prove formal/contador_cover *.cf

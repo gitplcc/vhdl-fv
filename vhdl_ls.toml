@@ -1,0 +1,23 @@
+# Configuración de Language Server (vhdl_ls / rust_hdl)
+standard = "2008"
+
+[libraries]
+work.files = [
+  "rtl/*.vhd",
+  "tb/*.vhd"
+]
+
+osvvm.files = [
+  "/opt/vhdl_src/OSVVM/*.vhd"
+]
+osvvm.is_third_party = true
+
+uvvm_util.files = [
+  "/opt/vhdl_src/UVVM/uvvm_util/src/*.vhd"
+]
+uvvm_util.is_third_party = true
+
+uvvm_vvc_framework.files = [
+  "/opt/vhdl_src/UVVM/uvvm_vvc_framework/src/*.vhd"
+]
+uvvm_vvc_framework.is_third_party = true

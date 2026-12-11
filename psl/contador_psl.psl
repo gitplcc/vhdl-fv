@@ -1,0 +1,42 @@
+--------------------------------------------------------------------------------
+-- VUnit PSL: contador_psl
+-- Descripción: Propiedades formales y aserciones dinámicas en PSL.
+--------------------------------------------------------------------------------
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+vunit contador_psl (contador_load_rst(rtl)) {
+
+  default clock is rising_edge(clk);
+
+  -- 1. Prioridad máxima del Reset síncrono
+  p_reset_priority : assert always (
+    rst = '1' -> next (unsigned(q_out) = 0)
+  );
+
+  -- 2. Precarga paralela (cuando no hay reset y load = '1')
+  p_parallel_load : assert always (
+    (rst = '0' and load = '1') -> next (q_out = prev(d_in))
+  );
+
+  -- 3. Incremento normal (cuando rst = '0', load = '0' y en = '1')
+  p_increment : assert always (
+    (rst = '0' and load = '0' and en = '1') ->
+      next (unsigned(q_out) = unsigned(prev(q_out)) + 1)
+  );
+
+  -- 4. Retención de estado (cuando rst = '0', load = '0' y en = '0')
+  p_hold_value : assert always (
+    (rst = '0' and load = '0' and en = '0') ->
+      next (q_out = prev(q_out))
+  );
+
+  -- 5. Puntos de cobertura funcional (Cover properties)
+  c_load_after_reset : cover {rst = '1'; rst = '0' and load = '1'};
+  c_rollover         : cover {
+    unsigned(q_out) = (2**WIDTH - 1) and en = '1' and rst = '0' and load = '0';
+    unsigned(q_out) = 0
+  };
+
+}

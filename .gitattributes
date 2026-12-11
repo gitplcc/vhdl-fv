@@ -1,0 +1,48 @@
+# 1. Default normalize to LF (evita problemas de CRLF entre Windows y WSL2/Docker)
+text=auto eol=lf
+
+# 2. Scripts and automatiion (CRITICAL: deben usar siempre LF para ejecutarse en Linux/Docker)
+*.sh            text eol=lf
+Makefile        text eol=lf
+*.mk            text eol=lf
+Dockerfile      text eol=lf
+*.dockerfile    text eol=lf
+
+# 3. Código fuente Hardware y Verificación (VHDL, PSL, Formal)
+*.vhd           text eol=lf
+*.vhdl          text eol=lf
+*.psl           text eol=lf
+*.sby           text eol=lf
+*.gtkw          text eol=lf
+
+# 4. Archivos de configuración y documentación
+*.json          text eol=lf
+*.toml          text eol=lf
+*.yml           text eol=lf
+*.yaml          text eol=lf
+*.md            text eol=lf
+*.txt           text eol=lf
+.gitignore      text eol=lf
+.gitattributes  text eol=lf
+
+# 5. Scripts nativos de Windows (en caso de añadirse en el futuro)
+*.bat           text eol=crlf
+*.cmd           text eol=crlf
+*.ps1           text eol=crlf
+
+# 6. Archivos binarios (sin conversión de saltos de línea ni diffs de texto)
+# 6.1. Formas de onda y artefactos de compilación GHDL
+*.ghw           binary
+*.vcd           binary
+*.fst           binary
+*.cf            binary
+*.o             binary
+
+# 6.2. Paquetes comprimidos e imágenes
+*.zip           binary
+*.7z            binary
+*.gz            binary
+*.tgz           binary
+*.png           binary
+*.jpg           binary
+*.pdf           binary
